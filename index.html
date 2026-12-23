@@ -1,0 +1,1727 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rohan Chivate | Web Technologies</title>
+<style>
+    * {
+        box-sizing: border-box
+    }
+
+    :root {
+        --ink: #191726;
+        --paper: #f8f7f2;
+        --purple: #6442da;
+        --mint: #baffbf
+    }
+
+    body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 17px/1.55 Arial, sans-serif
+    }
+
+    header,
+    section,
+    footer {
+        padding-inline: max(6%, (100% - 1200px)/2)
+    }
+
+    header,
+    nav,
+    footer,
+    .row,
+    .actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px
+    }
+
+    header {
+        min-height: 86px;
+        border-bottom: 2px solid;
+        background: #fffef9
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none
+    }
+
+    .logo {
+        font: bold italic 30px Arial;
+        letter-spacing: -3px
+    }
+
+    .logo span {
+        color: var(--purple)
+    }
+
+    nav a,
+    button,
+    .btn {
+        font: bold 15px Arial
+    }
+
+    nav a:hover,
+    footer a:hover {
+        color: var(--purple);
+        text-decoration: underline
+    }
+
+    button,
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        cursor: pointer;
+        padding: 16px 23px;
+        border: 2px solid var(--ink);
+        background: var(--ink);
+        color: white;
+        border-radius: 10px;
+        transition: .2s
+    }
+
+    button:hover,
+    .btn:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 4px 4px var(--ink);
+        background: var(--purple);
+        color: white
+    }
+
+    .light {
+        background: transparent;
+        color: var(--ink)
+    }
+
+    header .btn {
+        padding: 11px 18px;
+        border-radius: 30px
+    }
+
+    .hero {
+        background: #e6dfff;
+        display: grid;
+        grid-template-columns: 55% 45%;
+        align-items: center;
+        min-height: clamp(590px, 77vh, 800px);
+        padding-block: 66px;
+        border-bottom: 2px solid
+    }
+
+    .tag,
+    small {
+        font: bold 13px/1.5 'Courier New', monospace;
+        text-transform: uppercase;
+        letter-spacing: 1.5px
+    }
+
+    .tag {
+        display: flex;
+        align-items: center;
+        gap: 10px
+    }
+
+    .tag:before {
+        content: '';
+        width: 11px;
+        height: 11px;
+        border: 1.8px solid;
+        border-radius: 50%;
+        background: #77ed9c
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+        margin: 0
+    }
+
+    h1 {
+        font-size: clamp(58px, 7.4vw, 106px);
+        line-height: .98;
+        letter-spacing: -.075em;
+        margin: 26px 0
+    }
+
+    h1 span {
+        display: block;
+        color: var(--purple)
+    }
+
+    p {
+        max-width: 54ch;
+        color: #494657
+    }
+
+    .hero p {
+        font-size: clamp(17px, 1.55vw, 21px)
+    }
+
+    .actions {
+        justify-content: flex-start;
+        margin-top: 32px;
+        gap: 14px;
+        flex-wrap: wrap
+    }
+
+    .art {
+        width: 100%;
+        max-width: 535px;
+        justify-self: center;
+        overflow: visible
+    }
+
+    .intro,
+    .art {
+        animation: enter .8s both
+    }
+
+    .art {
+        animation-delay: .18s
+    }
+
+    @keyframes enter {
+        from {
+            opacity: 0;
+            transform: translateY(24px)
+        }
+    }
+
+    @keyframes float {
+        50% {
+            transform: translateY(-10px)
+        }
+    }
+
+    @keyframes blink {
+
+        0%,
+        92%,
+        100% {
+            transform: scaleY(1)
+        }
+
+        96% {
+            transform: scaleY(.06)
+        }
+    }
+
+    @keyframes twinkle {
+        50% {
+            transform: scale(.65) rotate(25deg)
+        }
+    }
+
+    .pc {
+        animation: float 4s ease-in-out infinite
+    }
+
+    .eyes,
+    .star {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: blink 4.2s infinite
+    }
+
+    .star {
+        animation: twinkle 3s infinite ease-in-out
+    }
+
+    section {
+        padding-block: 80px
+    }
+
+    h2 {
+        font-size: clamp(40px, 5vw, 68px);
+        letter-spacing: -.065em;
+        line-height: 1.1;
+        margin: 10px 0 35px
+    }
+
+    small {
+        color: var(--purple)
+    }
+
+    article {
+        padding: 30px;
+        border: 2px solid;
+        border-radius: 18px;
+        box-shadow: 5px 5px;
+        background: white;
+        margin: 24px 5px 0 0
+    }
+
+    h3 {
+        font-size: clamp(24px, 3vw, 36px);
+        line-height: 1.1;
+        letter-spacing: -.045em;
+        margin: 12px 0
+    }
+
+    article p {
+        margin-bottom: 16px
+    }
+
+    .row button {
+        flex-shrink: 0
+    }
+
+    .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px
+    }
+
+    .chips span {
+        font: bold 14px monospace;
+        background: #eee9ff;
+        padding: 7px 12px;
+        border-radius: 6px
+    }
+
+    #about {
+        background: #e6dfff;
+        border-block: 2px solid;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px
+    }
+
+    #about .chips {
+        margin-top: 20px
+    }
+
+    #about span {
+        background: white
+    }
+
+    footer {
+        padding-block: 38px;
+        flex-wrap: wrap
+    }
+
+    dialog {
+        width: min(600px, 94vw);
+        border: 2px solid;
+        border-radius: 18px;
+        padding: 26px;
+        color: inherit;
+        background: var(--paper)
+    }
+
+    dialog::backdrop {
+        background: #18112caa
+    }
+
+    .close {
+        padding: 6px 12px;
+        font-size: 20px
+    }
+
+    form {
+        display: grid;
+        gap: 15px;
+        margin-top: 20px
+    }
+
+    label {
+        font: bold 15px Arial;
+        display: block
+    }
+
+    input,
+    select {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        padding: 12px;
+        background: white;
+        color: inherit;
+        border: 1px solid;
+        border-radius: 7px;
+        font: 16px Arial;
+        margin-top: 6px
+    }
+
+    output {
+        display: block;
+        padding: 16px;
+        background: var(--mint);
+        border-radius: 10px;
+        white-space: pre-line;
+        overflow-wrap: anywhere
+    }
+
+    [hidden] {
+        display: none !important
+    }
+
+    @media(max-width:800px) {
+        header {
+            min-height: 72px;
+            gap: 10px
+        }
+
+        nav {
+            gap: 14px
+        }
+
+        nav a {
+            font-size: 14px
+        }
+
+        nav a:first-child {
+            display: none
+        }
+
+        header .btn {
+            font-size: 13px;
+            padding: 9px 12px
+        }
+
+        .hero,
+        #about {
+            grid-template-columns: 1fr
+        }
+
+        .hero {
+            padding-block: 52px 22px
+        }
+
+        h1 {
+            font-size: clamp(46px, 12vw, 84px)
+        }
+
+        .art {
+            max-width: 400px;
+            margin-top: 22px
+        }
+
+        section {
+            padding-block: 48px
+        }
+
+        article.row {
+            flex-direction: column;
+            align-items: start;
+            padding: 22px
+        }
+
+        .actions .btn {
+            padding: 14px;
+            font-size: 14px;
+            gap: 8px
+        }
+
+        footer {
+            gap: 14px;
+            font-size: 14px;
+            overflow-wrap: anywhere
+        }
+    }
+
+    @media(max-width:400px) {
+        nav a:last-child {
+            display: none
+        }
+
+        .logo {
+            font-size: 25px
+        }
+    }
+
+    @media(prefers-reduced-motion:no-preference) {
+        html {
+            scroll-behavior: smooth
+        }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+        * {
+            animation: none !important;
+            transition: none !important
+        }
+    }
+</style>
+<style>
+    body {
+        background: #f8f7f2;
+        overflow-wrap: anywhere
+    }
+
+    header {
+        padding: 12px 4%;
+        gap: 12px;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        min-height: 72px;
+        flex-wrap: wrap
+    }
+
+    nav {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap
+    }
+
+    nav button,
+    nav button:hover {
+        padding: 11px 10px;
+        background: transparent;
+        color: var(--ink);
+        border: none;
+        box-shadow: none;
+        transform: none
+    }
+
+    nav button:hover,
+    nav button.active {
+        background: #e6dfff;
+        color: #5130b9
+    }
+
+    #drop {
+        position: absolute;
+        background: white;
+        border: 2px solid;
+        border-radius: 12px;
+        padding: 8px;
+        box-shadow: 4px 4px;
+        min-width: 155px
+    }
+
+    #drop button {
+        display: block;
+        width: 100%;
+        text-align: left
+    }
+
+    #menu {
+        display: none
+    }
+
+    section {
+        min-height: 80vh;
+        padding-block: 48px
+    }
+
+    section:not(.hero) {
+        background: linear-gradient(#e6dfff 0 210px, #f8f7f2 210px)
+    }
+
+    #about {
+        display: block;
+        border: none
+    }
+
+    #about span {
+        background: #eee9ff
+    }
+
+    article p {
+        max-width: 72ch
+    }
+
+    pre {
+        background: #211e32;
+        color: #baffbf;
+        padding: 20px;
+        white-space: pre-wrap;
+        border-radius: 12px;
+        font-size: 15px;
+        overflow-wrap: anywhere
+    }
+
+    details {
+        margin-top: 20px
+    }
+
+    summary {
+        cursor: pointer;
+        font-weight: bold;
+        color: #5130b9
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+        gap: 16px
+    }
+
+    .grid article {
+        padding: 22px
+    }
+
+    article {
+        padding: clamp(18px, 4vw, 36px)
+    }
+
+    h2 {
+        font-size: clamp(34px, 5vw, 66px)
+    }
+
+    @media(max-width:880px) {
+        #menu {
+            display: block;
+            padding: 10px 16px
+        }
+
+        nav {
+            display: none;
+            width: 100%;
+            max-height: 65vh;
+            overflow: auto
+        }
+
+        nav.show {
+            display: block
+        }
+
+        nav button {
+            display: block;
+            width: 100%;
+            text-align: left
+        }
+
+        #drop {
+            position: static;
+            box-shadow: none;
+            margin-left: 12px
+        }
+    }
+
+    article>div {
+        min-width: 0
+    }
+
+    pre {
+        line-height: 1.55;
+        overflow: auto;
+        max-height: 480px;
+        tab-size: 2
+    }
+
+    details {
+        border-top: 1px solid #d7d1ef;
+        padding-top: 14px
+    }
+
+    summary {
+        padding: 5px 0
+    }
+
+    details[open] summary {
+        color: #191726
+    }
+
+    #course {
+        min-height: 0;
+        background: #f8f7f2
+    }
+
+    .hero {
+        min-height: 70vh
+    }
+
+    .codebtn {
+        background: #e6dfff;
+        color: #191726;
+        border-radius: 9px;
+        padding: 12px 18px;
+        width: fit-content
+    }
+
+    .row:has(details[open]) {
+        display: block
+    }
+
+    .row:has(details[open]) button {
+        margin-top: 14px
+    }
+</style>
+
+<body>
+    <header>
+        <div class="logo">RC<span>.</span></div><button id="menu">Menu ☰</button>
+        <nav><button data-go="Home">Home</button><button data-go="About">About</button>
+            <div><button id="learn" aria-expanded="false">Learnings ▾</button>
+                <div id="drop" hidden><button data-go="Learnings">Learnings</button><button
+                        data-go="HTML">HTML</button><button data-go="CSS">CSS</button><button
+                        data-go="JavaScript">JavaScript</button><button data-go="Node.js">Node.js</button><button
+                        data-go="React.js">React.js</button></div>
+            </div><button data-go="Self-learning">Self-learning</button><button
+                data-go="Assignments">Assignments</button><button data-go="Skills">Skills</button><button
+                data-go="Project">Project</button><button data-go="Contact">Contact</button>
+        </nav>
+    </header>
+    <main>
+        <div data-page="Home" hidden>
+            <section class="hero">
+                <div class="intro">
+                    <div class="tag">Web Technologies Portfolio</div>
+                    <h1>Rohan<span>Chivate.</span></h1>
+                    <p>I’m a Computer Science student at KLE Technological University. I enjoy solving problems with DSA
+                        and building practical web applications.
+                    </p>
+                    <div class="actions"><button data-go="Assignments">View assignments ↓</button><button class="light"
+                            data-go="About">About me</button></div>
+                </div>
+                <svg class="art" viewBox="0 0 500 445" fill="none" stroke="#191726" stroke-width="4"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    aria-label="A smiling retro computer with a floating code window" role="img">
+                    <defs>
+                        <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+                            <circle cx="5" cy="5" r="1.6" fill="#ad98ed" stroke="none" />
+                        </pattern>
+                        <path id="spark" d="M0 -24 Q3 -3 20 0 Q3 3 0 24 Q-3 3 -20 0 Q-3 -3 0 -24Z" />
+                    </defs>
+                    <circle cx="253" cy="223" r="208" fill="url(#dots)" stroke="none" />
+                    <ellipse cx="248" cy="384" rx="191" ry="21" fill="#bba8f1" stroke="none" />
+                    <g class="pc">
+                        <path d="M124 84L188 54 Q195 51 208 53L398 70Q423 72 423 99V288Q423 304 408 311L345 341Z"
+                            fill="#9171e7" />
+                        <path d="M125 81L191 53Q197 51 209 52L402 69Q416 71 420 81L354 112Z" fill="#d5c4ff" />
+                        <path
+                            d="M120 81Q101 81 101 103V293Q101 314 121 317L330 344Q357 347 357 321V125Q357 103 337 101Z"
+                            fill="#fff9e9" />
+                        <path
+                            d="M144 109Q124 107 124 130V234Q124 255 145 258L304 277Q331 280 331 256V152Q331 128 309 126Z"
+                            fill="#b4a0e6" />
+                        <path
+                            d="M159 124Q139 121 139 143V232Q139 250 156 253L303 270Q321 272 321 252V161Q321 143 304 141Z"
+                            fill="#232034" />
+                        <g transform="rotate(6 230 199)" stroke="#a3ffc5" stroke-width="10">
+                            <g class="eyes">
+                                <path d="M198 173v22M262 173v22" />
+                            </g>
+                            <path d="M211 216q19 24 38 0" stroke-width="7" />
+                            <path d="M173 208h12M275 208h12" stroke="#ffacbf" stroke-width="7" />
+                        </g>
+                        <path d="M377 239v48m12-53v48m12-53v48M241 302l77 9" stroke-width="6" />
+                        <circle cx="143" cy="286" r="8" fill="#94ffac" />
+                        <path d="M168 287l15 2" />
+                        <path d="M111 329L318 356L318 372L252 410L42 378V362Z" fill="#9971eb" />
+                        <path d="M111 329L318 356L252 394L42 362Z" fill="#fff9e9" />
+                        <path d="M99 345l170 23M78 354l170 24" stroke-dasharray="12 10" stroke-width="7" />
+                        <path d="M144 365l55 8" stroke-width="8" />
+                        <path d="M423 272q68 24 16 58t-43 29" />
+                        <path d="M352 383q-5-18 26-29t46 6q6 20-27 32t-45-9Z" fill="#fff9e9" />
+                        <path d="M374 357l19 10" />
+                    </g>
+                    <g transform="translate(22 145) rotate(-10)">
+                        <rect x="5" y="6" width="107" height="85" rx="10" fill="#191726" />
+                        <rect width="107" height="85" rx="10" fill="#baffbf" />
+                        <path d="M0 22h107M14 11h1m10 0h1m10 0h1" />
+                        <path d="M34 41L19 53l15 12m39-24l15 12-15 12M60 36L47 70" stroke-width="6" />
+                    </g>
+                    <g transform="translate(418 52)">
+                        <use href="#spark" class="star" fill="#ffdf69" />
+                    </g>
+                    <g transform="translate(60 281) scale(.72)">
+                        <use href="#spark" class="star" fill="white" />
+                    </g>
+                    <g transform="translate(454 186) scale(.65)">
+                        <use href="#spark" class="star" fill="white" />
+                    </g>
+                    <path d="M78 88L54 76m41-6L84 44m30 15 4-18" stroke-width="6" />
+                </svg>
+            </section>
+            <section id="course"><small>Course overview</small>
+                <h2>About Web Technologies</h2>
+                <p>Web Technologies explores what happens between clicking a button and seeing a result. A browser
+                    displays the interface, a server processes requests, and a database keeps records for later use.</p>
+                <h3 style="margin-top:36px">What the course covers</h3>
+                <div class="grid">
+                    <article>
+                        <h3>HTML & CSS</h3>
+                        <p>Build forms and tables, then arrange them for phones and desktops.</p>
+                    </article>
+                    <article>
+                        <h3>JavaScript & React</h3>
+                        <p>Respond to clicks, validate inputs and update reusable components when data changes.</p>
+                    </article>
+                    <article>
+                        <h3>Node.js & databases</h3>
+                        <p>Handle requests on a server and use database operations to create, read, update and delete
+                            records.</p>
+                    </article>
+                </div>
+            </section>
+        </div>
+        <div data-page="About" hidden>
+            <section id="about">
+                <div><small>02 / About me</small>
+                    <h2>Hi, I’m Rohan.</h2>
+                </div>
+                <article>
+                    <p>I’m studying Computer Science and Engineering at KLE Technological University. I enjoy solving
+                        problems with data structures and algorithms, then bringing those ideas into the browser. This
+                    portfolio collects my Web Technologies coursework and my team project, RoomieMatch.</p>
+                    <div class="chips"><span>C</span><span>C++</span><span>Python</span><span>DSA</span><span>Web
+                            development</span></div>
+                </article>
+            </section>
+        </div>
+        <div data-page="Learnings" hidden>
+            <section><small>Web Technologies</small>
+                <h2>Learnings</h2>
+                <div class="grid">
+                    <article><small>01</small>
+                        <h3>HTML</h3>
+                        <p>Building a form</p><button data-go="HTML">Open notes →</button>
+                    </article>
+                    <article><small>02</small>
+                        <h3>CSS</h3>
+                        <p>Responsive layouts</p><button data-go="CSS">Open notes →</button>
+                    </article>
+                    <article><small>03</small>
+                        <h3>JavaScript</h3>
+                        <p>Validating a time slot</p><button data-go="JavaScript">Open notes →</button>
+                    </article>
+                    <article><small>04</small>
+                        <h3>Node.js</h3>
+                        <p>Saving a library loan</p><button data-go="Node.js">Open notes →</button>
+                    </article>
+                    <article><small>05</small>
+                        <h3>React.js</h3>
+                        <p>Components and state</p><button data-go="React.js">Open notes →</button>
+                    </article>
+                </div>
+            </section>
+        </div>
+        <div data-page="HTML" hidden>
+            <section><small>Learnings / 01</small>
+                <h2>HTML</h2>
+                <article>
+                    <h3>Building a form</h3>
+                    <p>A label connects a field to its purpose. A date input lets the browser offer a calendar, while
+                        required stops an empty submission.
+                    <pre>&lt;label for=&quot;date&quot;&gt;Show date&lt;/label&gt;
+&lt;input id=&quot;date&quot; type=&quot;date&quot; required&gt;</pre>Try submitting the movie ticket booking form without a
+                    date. The browser asks for one before the confirmation can appear.</p>
+                </article>
+                <article><small>Practice</small>
+                    <h3>Code examples</h3>
+                    <details>
+                        <summary class="">Page structure and text</summary>
+                        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;&lt;title&gt;My portfolio&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;&lt;h1&gt;Rohan Chivate&lt;/h1&gt;&lt;/header&gt;
+  &lt;main&gt;&lt;p&gt;I study &lt;strong&gt;Web Technologies&lt;/strong&gt;.&lt;/p&gt;&lt;/main&gt;
+  &lt;footer&gt;KLE Technological University&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </details>
+                    <details>
+                        <summary class="">Lists, links and images</summary>
+                        <pre><code>&lt;ol&gt;&lt;li&gt;Choose a book&lt;/li&gt;&lt;li&gt;Borrow it&lt;/li&gt;&lt;/ol&gt;
+&lt;ul&gt;&lt;li&gt;Fiction&lt;/li&gt;&lt;li&gt;Science&lt;/li&gt;&lt;/ul&gt;
+&lt;dl&gt;&lt;dt&gt;HTML&lt;/dt&gt;&lt;dd&gt;HyperText Markup Language&lt;/dd&gt;&lt;/dl&gt;
+&lt;a href=&quot;https://developer.mozilla.org/&quot;&gt;Web documentation&lt;/a&gt;
+&lt;img src=&quot;book.jpg&quot; alt=&quot;Book cover&quot; width=&quot;120&quot;&gt;</code></pre>
+                    </details>
+                    <details>
+                        <summary class="">Table and form</summary>
+                        <pre><code>&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Book&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;The Hobbit&lt;/td&gt;&lt;td&gt;Available&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;form&gt;
+  &lt;label&gt;Name &lt;input name=&quot;reader&quot; required&gt;&lt;/label&gt;
+  &lt;button&gt;Borrow&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                    </details>
+                    <details>
+                        <summary class="">Audio and video</summary>
+                        <pre><code>&lt;audio controls src=&quot;intro.mp3&quot;&gt;&lt;/audio&gt;
+&lt;video controls width=&quot;300&quot; src=&quot;demo.mp4&quot;&gt;&lt;/video&gt;</code></pre>
+                    </details>
+                </article>
+            </section>
+        </div>
+        <div data-page="CSS" hidden>
+            <section><small>Learnings / 02</small>
+                <h2>CSS</h2>
+                <article>
+                    <h3>Responsive layouts</h3>
+                    <p>Grid divides the introduction into text and artwork. At smaller widths a media query stacks the
+                        illustration below the text.
+                    <pre>.hero { display: grid; grid-template-columns: 55% 45% }
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr }
+}</pre>Resize the Home page. The same content fits both layouts without a second copy of the markup.</p>
+                </article>
+                <article><small>Practice</small>
+                    <h3>Code examples</h3>
+                    <details>
+                        <summary class="">Inline, internal and external styles</summary>
+                        <pre><code>&lt;p style=&quot;color:purple&quot;&gt;Inline style&lt;/p&gt;
+&lt;style&gt;p { font-size: 18px; }&lt;/style&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code></pre>
+                    </details>
+                    <details>
+                        <summary class="">Selectors, colours and box model</summary>
+                        <pre><code>:root { --accent: #6442da; }
+body { font-family: Arial, sans-serif; }
+#title { color: var(--accent); }
+.card {
+  background: white;
+  padding: 16px;
+  border: 2px solid black;
+  margin: 12px;
+}</code></pre>
+                    </details>
+                    <details>
+                        <summary class="">Flexbox, Grid and positioning</summary>
+                        <pre><code>nav { display: flex; gap: 12px; position: sticky; top: 0; }
+.books { display: grid; grid-template-columns: 1fr 1fr; }
+@media (max-width: 600px) {
+  .books { grid-template-columns: 1fr; }
+}</code></pre>
+                    </details>
+                    <details>
+                        <summary class="">Hover effects and animation</summary>
+                        <pre><code>button { transition: background 0.3s; }
+button:hover { background: lavender; }
+h2::before { content: &quot;★ &quot;; }
+@keyframes rise {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+h2 { animation: rise 0.6s; }</code></pre>
+                    </details>
+                </article>
+            </section>
+        </div>
+        <div data-page="JavaScript" hidden>
+            <section><small>Learnings / 03</small>
+                <h2>JavaScript</h2>
+                <article>
+                    <h3>Validating a time slot</h3>
+                    <p>The date alone cannot tell us whether a slot has passed. Combine the date and time, then compare
+                        the result with the current local time.
+                    <pre>const slot = new Date(date + &#x27;T&#x27; + time);
+if (slot &lt;= new Date()) {
+  message.textContent = &#x27;Pick a future slot.&#x27;;
+}</pre>A 9 AM slot for today should be rejected at midday. A future date at 9 AM should work.</p>
+                </article>
+                <article><small>Practice</small>
+                    <h3>Code examples</h3>
+                    <details>
+                        <summary class="">Scripts, variables and output</summary>
+                        <pre><code>&lt;script&gt;
+  const student = &quot;Rohan&quot;;
+  let marks = 84;
+  console.log(student, marks &gt;= 40);
+&lt;/script&gt;
+&lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;</code></pre>
+                    </details>
+                    <details>
+                        <summary class="">Conditions and loops</summary>
+                        <pre><code>for (let marks of [35, 70, 92]) {
+  if (marks &gt;= 40) console.log(&quot;Pass&quot;);
+  else console.log(&quot;Try again&quot;);
+}
+let n = 3;
+while (n &gt; 0) {
+  console.log(n);
+  n--;
+}</code></pre>
+                    </details>
+                    <details>
+                        <summary class="">Functions, objects and arrays</summary>
+                        <pre><code>const book = { title: &quot;The Hobbit&quot;, copies: 3 };
+function available(item) {
+  return item.copies &gt; 0;
+}
+const books = [book];
+console.log(books.filter(available));
+console.log(books.map(item =&gt; item.title));</code></pre>
+                    </details>
+                    <details>
+                        <summary class="">DOM events and validation</summary>
+                        <pre><code>&lt;input id=&quot;nameBox&quot; placeholder=&quot;Name&quot;&gt;
+&lt;button id=&quot;check&quot;&gt;Check&lt;/button&gt;
+&lt;p id=&quot;result&quot;&gt;&lt;/p&gt;
+&lt;script&gt;
+  const input = document.querySelector(&quot;#nameBox&quot;);
+  document.querySelector(&quot;#check&quot;).onclick = () =&gt; {
+    const name = input.value.trim();
+    document.querySelector(&quot;#result&quot;).textContent =
+      name ? &quot;Hello &quot; + name : &quot;Enter a name&quot;;
+  };
+&lt;/script&gt;</code></pre>
+                    </details>
+                    <details>
+                        <summary class="">Asynchronous JavaScript</summary>
+                        <pre><code>async function loadBooks() {
+  const titles = await Promise.resolve([&quot;The Hobbit&quot;]);
+  console.log(titles);
+}
+loadBooks();</code></pre>
+                    </details>
+                </article>
+            </section>
+        </div>
+        <div data-page="Node.js" hidden>
+            <section><small>Learnings / 04</small>
+                <h2>Node.js</h2>
+                <article>
+                    <h3>Saving a library loan</h3>
+                    <p>Node.js can read and write files outside the browser. A loan record maps a book number to its
+                        borrower. The program checks availability before saving.
+                    <pre>const fs = require(&#x27;node:fs&#x27;);
+const loans = {1: &#x27;Rohan&#x27;};
+fs.writeFileSync(&#x27;example.json&#x27;, JSON.stringify(loans));
+console.log(JSON.parse(fs.readFileSync(&#x27;example.json&#x27;,&#x27;utf8&#x27;)));</pre>Restart the command-line
+                    program after borrowing a book. The saved record keeps it unavailable until it is returned.</p>
+                </article>
+            </section>
+        </div>
+        <div data-page="React.js" hidden>
+            <section><small>Learnings / 05</small>
+                <h2>React.js</h2>
+                <article>
+                    <h3>Components and state</h3>
+                    <p>Props pass information into a component. State tracks a value that changes during interaction.
+                        Here a button changes its label whenever it is clicked.
+                    <pre>import { useState } from &#x27;react&#x27;;
+function Book({ title }) {
+  const [out, setOut] = useState(false);
+  return &lt;button onClick={() =&gt; setOut(!out)}&gt;
+    {title} · {out ? &#x27;Return&#x27; : &#x27;Borrow&#x27;}
+  &lt;/button&gt;;
+}</pre>This is a practice example. The React evaluation is upcoming.</p>
+                </article>
+                <article><small>Practice</small>
+                    <h3>Code examples</h3>
+                    <details>
+                        <summary class="">Create a React app with Vite</summary>
+                        <pre><code>npm create vite@latest my-app -- --template react
+cd my-app
+npm install
+npm run dev</code></pre>
+                    </details>
+                    <details>
+                        <summary class="">Components, JSX and props</summary>
+                        <pre><code>function Welcome({ name }) {
+  return &lt;h2&gt;Hello, {name}!&lt;/h2&gt;;
+}
+export default function App() {
+  return &lt;Welcome name=&quot;Rohan&quot; /&gt;;
+}</code></pre>
+                    </details>
+                    <details>
+                        <summary class="">Conditional rendering and lists</summary>
+                        <pre><code>export default function App() {
+  const books = [&quot;The Hobbit&quot;, &quot;Clean Code&quot;];
+  if (books.length === 0) return &lt;p&gt;No books&lt;/p&gt;;
+  return &lt;ul&gt;{books.map(b =&gt; &lt;li key={b}&gt;{b}&lt;/li&gt;)}&lt;/ul&gt;;
+}</code></pre>
+                    </details>
+                    <details>
+                        <summary class="">Form input, state and useEffect</summary>
+                        <pre><code>import { useState, useEffect } from &quot;react&quot;;
+
+export default function App() {
+  const [name, setName] = useState(&quot;&quot;);
+  useEffect(() =&gt; {
+    document.title = name || &quot;Portfolio&quot;;
+  }, [name]);
+
+  return &lt;div&gt;
+    &lt;input value={name} onChange={e =&gt; setName(e.target.value)} /&gt;
+    &lt;p&gt;Hello, {name || &quot;visitor&quot;}!&lt;/p&gt;
+  &lt;/div&gt;;
+}</code></pre>
+                    </details>
+                </article>
+            </section>
+        </div>
+        <div data-page="Self-learning" hidden>
+            <section><small>Self-learning</small>
+                <h2>TypeScript</h2>
+                <article>
+                    <h3>What is TypeScript?</h3>
+                    <p>TypeScript adds type checking to JavaScript. It can flag mistakes before a program runs. For
+                        example, if soil moisture is a number, assigning the text “dry” to it produces a type error.
+                        TypeScript compiles to JavaScript.
+                    <pre>let moisture: number = 35;
+let crop: string = "Rice";
+let needsWater: boolean = moisture &lt; 40;
+console.log(crop, needsWater); // Rice true</pre>
+                    </p>
+                </article>
+                <article><small>Practice</small>
+                    <h3>Code examples</h3>
+                    <details>
+                        <summary class="">Arrays and tuples</summary>
+                        <pre><code>const readings: number[] = [35, 42, 38];
+const sample: [string, number] = [&quot;Rice&quot;, 35];
+console.log(readings[0], sample[0]); // 35 Rice</code></pre>
+                    </details>
+                    <details>
+                        <summary class="">Typed functions</summary>
+                        <pre><code>function add(a: number, b: number): number {
+  return a + b;
+}
+console.log(add(4, 3)); // 7</code></pre>
+                    </details>
+                    <details>
+                        <summary class="">Interfaces and objects</summary>
+                        <pre><code>interface Crop {
+  name: string;
+  moisture: number;
+}
+const plant: Crop = { name: &quot;Rice&quot;, moisture: 35 };
+console.log(plant.name); // Rice</code></pre>
+                    </details>
+                </article>
+                <p style="margin-top:28px"><a class="btn" href="https://www.typescriptlang.org/play/" target="_blank"
+                        rel="noopener">Open TypeScript Playground →</a></p>
+            </section>
+        </div>
+        <div data-page="Assignments" hidden>
+            <section id="work"><small>01 / Coursework</small>
+                <h2>Assignments</h2>
+                <article class="row">
+                    <div><small>Evaluation 01</small>
+                        <h3>Online movie ticket booking</h3>
+                        <p>Choose a movie, pick seat type and tickets, and reserve a showtime in a simulated booking flow.</p>
+                        <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                        <details>
+                            <summary class="codebtn">View code</summary>
+                            <p>Basic version · booking.html</p>
+                            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;title&gt;Movie ticket booking&lt;/title&gt;
+&lt;style&gt;
+  form { max-width: 340px; margin: auto; font: 18px Arial; }
+  input, select, button { display: block; margin: 10px 0; padding: 8px; }
+&lt;/style&gt;
+&lt;form id=&quot;booking&quot;&gt;
+  &lt;h2&gt;Movie ticket booking&lt;/h2&gt;
+  &lt;input name=&quot;customer&quot; placeholder=&quot;Your name&quot; required&gt;
+  &lt;select name=&quot;movie&quot;&gt;&lt;option&gt;Inception&lt;/option&gt;&lt;option&gt;Interstellar&lt;/option&gt;&lt;option&gt;The Dark Knight&lt;/option&gt;&lt;/select&gt;
+  &lt;select name=&quot;seat&quot;&gt;&lt;option&gt;Standard&lt;/option&gt;&lt;option&gt;Recliner&lt;/option&gt;&lt;/select&gt;
+  &lt;input name=&quot;tickets&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;10&quot; value=&quot;2&quot; required&gt;
+  &lt;input name=&quot;slot&quot; type=&quot;datetime-local&quot; required&gt;
+  &lt;button&gt;Book tickets&lt;/button&gt;
+  &lt;p id=&quot;message&quot;&gt;&lt;/p&gt;
+&lt;/form&gt;
+&lt;script&gt;
+  const form = document.querySelector(&quot;#booking&quot;);
+  const message = document.querySelector(&quot;#message&quot;);
+  form.onsubmit = function(event) {
+    event.preventDefault();
+    const data = form.elements;
+    if (new Date(data.slot.value) &lt;= new Date()) {
+      message.textContent = &quot;Choose a future showtime&quot;;
+      return;
+    }
+    message.textContent = data.customer.value + &quot; booked &quot; +
+      data.tickets.value + &quot; &quot; + data.seat.value + &quot; ticket(s) for &quot; +
+      data.movie.value + &quot; at &quot; + data.slot.value.replace(&quot;T&quot;, &quot; &quot;);
+  };
+&lt;/script&gt;</code></pre>
+                        </details>
+                    </div>
+                    <button onclick="openDemo('movie')">Try demo →</button>
+                </article>
+                <article class="row">
+                    <div><small>Evaluation 02</small>
+                        <h3>Shopping cart management system</h3>
+                        <p>A Node.js program that adds items, updates quantities, removes products, and saves the
+                            shopping cart to JSON between sessions.
+                        </p>
+                        <div class="chips"><span>Node.js</span></div>
+                        <details>
+                            <summary class="codebtn">View code</summary>
+                            <p>Basic version · cart.js</p>
+                            <pre><code>// Run with node cart.js
+const fs = require(&quot;node:fs&quot;);
+const file = &quot;cart.json&quot;;
+let cart = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, &quot;utf8&quot;)) : {};
+
+function addItem(name, price, qty = 1) {
+  cart[name] = cart[name]
+    ? { price, qty: cart[name].qty + qty }
+    : { price, qty };
+  console.log(`Added ${qty} x ${name}`);
+}
+
+function removeItem(name) {
+  delete cart[name];
+  console.log(`Removed ${name}`);
+}
+
+function getTotal() {
+  return Object.values(cart).reduce((sum, item) =&gt; sum + item.price * item.qty, 0);
+}
+
+addItem(&quot;Wireless Mouse&quot;, 599, 1);
+addItem(&quot;USB-C Hub&quot;, 1299, 2);
+console.table(cart);
+console.log(&quot;Total: ₹&quot; + getTotal());
+fs.writeFileSync(file, JSON.stringify(cart, null, 2));</code></pre>
+                        </details>
+                    </div>
+                    <button onclick="openDemo('cart')">Try preview →</button>
+                </article>
+                <article class="row">
+                    <div><small>Evaluation 03</small>
+                        <h3>Online book store</h3>
+                        <p>Browse available books, view book details, borrow books, and add books to a cart across
+                            Home, Books, BookDetail, and Cart pages using React Router and <code>useState</code>.</p>
+                        <div class="chips"><span>React.js</span><span>React Router</span><span>useState</span></div>
+                        <details>
+                            <summary class="codebtn">View code</summary>
+                            <p>React Router + useState · App.jsx</p>
+                            <pre><code>import { useState } from &quot;react&quot;;
+import { BrowserRouter, Routes, Route, Link, useParams } from &quot;react-router-dom&quot;;
+
+const initialBooks = [
+  { id: 1, title: &quot;Clean Code&quot;, author: &quot;Robert C. Martin&quot;, price: 499, available: true, desc: &quot;A handbook of agile software craftsmanship.&quot; },
+  { id: 2, title: &quot;The Pragmatic Programmer&quot;, author: &quot;David Thomas&quot;, price: 599, available: true, desc: &quot;Practical tips for modern software engineering.&quot; },
+  { id: 3, title: &quot;The Hobbit&quot;, author: &quot;J.R.R. Tolkien&quot;, price: 349, available: true, desc: &quot;A classic fantasy adventure novel.&quot; }
+];
+
+function Home({ books }) {
+  const count = books.filter(b =&gt; b.available).length;
+  return (
+    &lt;section&gt;
+      &lt;h2&gt;Welcome to BookStore&lt;/h2&gt;
+      &lt;p&gt;{count} of {books.length} books are currently available to borrow or buy.&lt;/p&gt;
+      &lt;Link to=&quot;/books&quot;&gt;Browse Books →&lt;/Link&gt;
+    &lt;/section&gt;
+  );
+}
+
+function Books({ books, onBorrow, onAddToCart }) {
+  return (
+    &lt;section&gt;
+      &lt;h2&gt;Available Books&lt;/h2&gt;
+      {books.map(book =&gt; (
+        &lt;div key={book.id}&gt;
+          &lt;h3&gt;{book.title}&lt;/h3&gt;
+          &lt;p&gt;{book.author} · ₹{book.price} · {book.available ? &quot;Available&quot; : &quot;Borrowed&quot;}&lt;/p&gt;
+          &lt;Link to={`/books/${book.id}`}&gt;Details&lt;/Link&gt;
+          &lt;button onClick={() =&gt; onBorrow(book.id)} disabled={!book.available}&gt;
+            {book.available ? &quot;Borrow&quot; : &quot;Borrowed&quot;}
+          &lt;/button&gt;
+          &lt;button onClick={() =&gt; onAddToCart(book)}&gt;Add to Cart&lt;/button&gt;
+        &lt;/div&gt;
+      ))}
+    &lt;/section&gt;
+  );
+}
+
+function BookDetail({ books, onBorrow, onAddToCart }) {
+  const { id } = useParams();
+  const book = books.find(b =&gt; b.id === Number(id));
+  if (!book) return &lt;p&gt;Book not found.&lt;/p&gt;;
+  return (
+    &lt;section&gt;
+      &lt;h2&gt;{book.title}&lt;/h2&gt;
+      &lt;p&gt;Author: {book.author}&lt;/p&gt;
+      &lt;p&gt;Price: ₹{book.price}&lt;/p&gt;
+      &lt;p&gt;Status: {book.available ? &quot;Available&quot; : &quot;Borrowed&quot;}&lt;/p&gt;
+      &lt;p&gt;{book.desc}&lt;/p&gt;
+      &lt;button onClick={() =&gt; onBorrow(book.id)} disabled={!book.available}&gt;Borrow Book&lt;/button&gt;
+      &lt;button onClick={() =&gt; onAddToCart(book)}&gt;Add to Cart&lt;/button&gt;
+      &lt;Link to=&quot;/books&quot;&gt;← Back to Books&lt;/Link&gt;
+    &lt;/section&gt;
+  );
+}
+
+function Cart({ cart, onRemove }) {
+  const total = cart.reduce((sum, item) =&gt; sum + item.price, 0);
+  return (
+    &lt;section&gt;
+      &lt;h2&gt;Your Cart ({cart.length})&lt;/h2&gt;
+      {cart.length === 0 ? &lt;p&gt;Cart is empty.&lt;/p&gt; : cart.map((item, i) =&gt; (
+        &lt;div key={i}&gt;
+          &lt;span&gt;{item.title} — ₹{item.price}&lt;/span&gt;
+          &lt;button onClick={() =&gt; onRemove(i)}&gt;Remove&lt;/button&gt;
+        &lt;/div&gt;
+      ))}
+      &lt;strong&gt;Total: ₹{total}&lt;/strong&gt;
+    &lt;/section&gt;
+  );
+}
+
+export default function App() {
+  const [books, setBooks] = useState(initialBooks);
+  const [cart, setCart] = useState([]);
+
+  const borrowBook = id =&gt;
+    setBooks(prev =&gt; prev.map(b =&gt; b.id === id ? { ...b, available: false } : b));
+
+  const addToCart = book =&gt; setCart(prev =&gt; [...prev, book]);
+  const removeFromCart = idx =&gt; setCart(prev =&gt; prev.filter((_, i) =&gt; i !== idx));
+
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;nav&gt;
+        &lt;Link to=&quot;/&quot;&gt;Home&lt;/Link&gt; | &lt;Link to=&quot;/books&quot;&gt;Books&lt;/Link&gt; | &lt;Link to=&quot;/cart&quot;&gt;Cart ({cart.length})&lt;/Link&gt;
+      &lt;/nav&gt;
+      &lt;Routes&gt;
+        &lt;Route path=&quot;/&quot; element={&lt;Home books={books} /&gt;} /&gt;
+        &lt;Route path=&quot;/books&quot; element={&lt;Books books={books} onBorrow={borrowBook} onAddToCart={addToCart} /&gt;} /&gt;
+        &lt;Route path=&quot;/books/:id&quot; element={&lt;BookDetail books={books} onBorrow={borrowBook} onAddToCart={addToCart} /&gt;} /&gt;
+        &lt;Route path=&quot;/cart&quot; element={&lt;Cart cart={cart} onRemove={removeFromCart} /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}</code></pre>
+                        </details>
+                    </div>
+                    <button onclick="openDemo('bookstore')">Try demo →</button>
+                </article>
+            </section>
+        </div>
+        <div data-page="Skills" hidden>
+            <section><small>My toolkit</small>
+                <h2>Skills</h2>
+                <div class="grid">
+                    <article>
+                        <h3>Web development</h3>
+                        <p>HTML forms, CSS layouts and JavaScript events power my movie ticket booking demo.</p>
+                    </article>
+                    <article>
+                        <h3>Programming</h3>
+                        <p>C, C++ and Python are my tools for solving algorithmic problems and working with data
+                            structures.</p>
+                    </article>
+                    <article>
+                        <h3>Node.js</h3>
+                        <p>Command-line input, file handling and JSON storage power my shopping cart management system.</p>
+                    </article>
+                </div>
+            </section>
+        </div>
+        <div data-page="Project" hidden>
+            <section><small>Web Technologies / Course project</small>
+                <h2>RoomieMatch</h2>
+                <article><small>Project overview &amp; what it does</small>
+                        <h3>A Smart Flatmate Finder and Matching Platform</h3>
+                        <p><strong>Find Your Space. Find Your People.</strong> Students and working professionals often
+                            struggle to find compatible flatmates due to differences in budget, location, age
+                            preferences,
+                            food habits, and lifestyle schedules. Existing options like WhatsApp groups, Facebook
+                            groups,
+                            OLX, and general rental portals scatter information and lack compatibility-based filtering.</p>
+                        <p><strong>What it does:</strong> RoomieMatch centralizes flatmate and accommodation discovery
+                            into one preference-based web platform. Users create structured lifestyle profiles, browse
+                            listed Rooms &amp; PGs, filter potential flatmates by budget, age, and habits, view
+                            calculated compatibility percentages, save favourites, and send connection requests.</p>
+                        <div class="chips"><span>HTML</span><span>CSS &amp;
+                                Bootstrap</span><span>JavaScript</span><span>Node.js &amp;
+                                Express.js</span><span>MongoDB</span>
+                        </div>
+                </article>
+                <article><small>Core modules</small>
+                        <h3>Functionalities Breakdown</h3>
+                        <div class="grid" style="margin-top:20px">
+                            <article style="margin:0;box-shadow:none;background:#f8f7f2">
+                                <strong>1. Authentication &amp; Onboarding</strong>
+                                <p style="margin:8px 0 0">Secure registration and login with role selection (Student or
+                                    Working Professional) and dark/light theme toggle.</p>
+                            </article>
+                            <article style="margin:0;box-shadow:none;background:#f8f7f2">
+                                <strong>2. Profile &amp; Preferences</strong>
+                                <p style="margin:8px 0 0">Create and update personal details, monthly budget range,
+                                    preferred locality, food habits (veg/non-veg/both), sleep schedule, cleanliness, and
+                                    smoking/drinking preferences.</p>
+                            </article>
+                            <article style="margin:0;box-shadow:none;background:#f8f7f2">
+                                <strong>3. Discover &amp; Compatibility Score</strong>
+                                <p style="margin:8px 0 0">Ranks flatmates by compatibility percentage, highlights
+                                    <em>Main Matching Factors</em>, and filters by keyword, location, min/max age, and
+                                    max monthly budget.</p>
+                            </article>
+                            <article style="margin:0;box-shadow:none;background:#f8f7f2">
+                                <strong>4. Rooms, PGs &amp; Buildings</strong>
+                                <p style="margin:8px 0 0">Browse or list properties with rent, room type (PG/Flat),
+                                    amenities (WiFi, Meals, Laundry, CCTV), location/rent filters, and <em>Connect with
+                                        Owner</em>.</p>
+                            </article>
+                            <article style="margin:0;box-shadow:none;background:#f8f7f2">
+                                <strong>5. Connections &amp; Saved Profiles</strong>
+                                <p style="margin:8px 0 0">Save favourite flatmate profiles, send connection requests,
+                                    accept or reject incoming requests with live status updates, and optionally chat.</p>
+                            </article>
+                        </div>
+                </article>
+                    <article><small>Proposed system</small>
+                        <h3>How RoomieMatch works</h3>
+                        <ol style="list-style:none;padding:0;margin:28px 0 0">
+                            <li style="display:flex;gap:18px">
+                                <div style="display:flex;flex-direction:column;align-items:center"><b
+                                        style="background:var(--purple);color:white;border-radius:50%;width:36px;line-height:36px;text-align:center">1</b><span
+                                        style="flex:1;border-left:2px dashed #a897eb"></span></div>
+                                    <div><strong style="font-size:20px">Register</strong>
+                                        <p>Users register and sign in securely to access the platform.</p>
+                                    </div>
+                            </li>
+                            <li style="display:flex;gap:18px">
+                                <div style="display:flex;flex-direction:column;align-items:center"><b
+                                        style="background:var(--purple);color:white;border-radius:50%;width:36px;line-height:36px;text-align:center">2</b><span
+                                        style="flex:1;border-left:2px dashed #a897eb"></span></div>
+                                    <div><strong style="font-size:20px">Profile</strong>
+                                        <p>Create and update a structured profile with budget, preferred location, age
+                                            range,
+                                            food habits, and lifestyle preferences.</p>
+                                    </div>
+                            </li>
+                            <li style="display:flex;gap:18px">
+                                <div style="display:flex;flex-direction:column;align-items:center"><b
+                                        style="background:var(--purple);color:white;border-radius:50%;width:36px;line-height:36px;text-align:center">3</b><span
+                                        style="flex:1;border-left:2px dashed #a897eb"></span></div>
+                                    <div><strong style="font-size:20px">Search</strong>
+                                        <p>Apply multi-criteria filters for age range, location, maximum monthly budget,
+                                            food
+                                            preferences, and smoking or drinking habits.</p>
+                                    </div>
+                            </li>
+                            <li style="display:flex;gap:18px">
+                                <div style="display:flex;flex-direction:column;align-items:center"><b
+                                        style="background:var(--purple);color:white;border-radius:50%;width:36px;line-height:36px;text-align:center">4</b><span
+                                        style="flex:1;border-left:2px dashed #a897eb"></span></div>
+                                    <div><strong style="font-size:20px">Match</strong>
+                                        <p>The preference-based matching algorithm compares selected criteria and
+                                            calculates a
+                                            compatibility percentage.</p>
+                                    </div>
+                            </li>
+                            <li style="display:flex;gap:18px">
+                                <div style="display:flex;flex-direction:column;align-items:center"><b
+                                    style="background:var(--purple);color:white;border-radius:50%;width:36px;line-height:36px;text-align:center">5</b><span
+                                        style="flex:1;border-left:2px dashed #a897eb"></span></div>
+                                <div><strong style="font-size:20px">Review</strong>
+                                    <p>Browse flatmate profiles ranked by compatibility score and inspect the main
+                                        matching
+                                        factors side by side.</p>
+                                </div>
+                            </li>
+                            <li style="display:flex;gap:18px">
+                                <div style="display:flex;flex-direction:column;align-items:center"><b
+                                        style="background:var(--purple);color:white;border-radius:50%;width:36px;line-height:36px;text-align:center">6</b>
+                                </div>
+                                <div><strong style="font-size:20px">Connect</strong>
+                                    <p>Save favourite profiles for later, send connection requests (accept/reject with
+                                        live status updates), and optionally chat.</p>
+                                </div>
+                            </li>
+                        </ol>
+                            <aside style="padding:18px;background:#eee9ff;border-radius:12px;margin-top:24px">
+                                <strong>Social
+                                    Impact &amp; Target Users</strong>
+                                <p style="margin:6px 0 0">Built for college students, working professionals, people
+                                    relocating
+                                    to a new city, existing residents with an available room, and property
+                                    owners—supporting
+                                    SDG 11 (Affordable Housing), SDG 3 (Mental Well-being), and SDG 10 (Inclusion).</p>
+                            </aside>
+                            <details>
+                                <summary>Proposed architecture &amp; technology stack</summary>
+                                <p><strong>Frontend → Backend (Express REST API) → MongoDB:</strong> HTML, CSS +
+                                    Bootstrap,
+                                    and JavaScript power the responsive interface and filtering, Node.js + Express.js
+                                    handle
+                                    authentication, profile matching, and connection requests via REST APIs, and MongoDB
+                                    stores
+                                    user profiles, preferences, and saved favourites.</p>
+                            </details>
+                            <details>
+                                <summary>Agile Scrum sprint plan &amp; user stories (4 sprints, 8 stories)</summary>
+                                <p><strong>Sprint 1:</strong> Requirement analysis, UI design, database planning,
+                                    registration
+                                    &amp; login (US1).<br>
+                                    <strong>Sprint 2:</strong> User profile creation, editing, and database integration
+                                    (US2).<br>
+                                    <strong>Sprint 3:</strong> Advanced search filters (age, location, budget,
+                                    food/lifestyle),
+                                    matching algorithm, and compatibility scores (US3–US6).<br>
+                                    <strong>Sprint 4:</strong> Connection requests, saved favourites, optional chat,
+                                    testing,
+                                    and deployment (US7–US8).
+                                </p>
+                            </details>
+                    </article>
+                    <h3 style="margin-top:44px">Project screenshots</h3>
+                    <p>Click any screenshot to zoom in or out.</p>
+                    <article><small>01 / 03</small>
+                        <h3>Sign in / Register</h3>
+                        <p>Users register as a student or working professional, or log in to manage their profile and preferences.</p>
+                        <div style="overflow:auto;border:1px solid #ccc;border-radius:12px"><img
+                                src="images/roomiematch-signin.png" alt="RoomieMatch Sign in and Register screen"
+                                style="width:100%;display:block;cursor:zoom-in"
+                                onclick="this.style.width=this.style.width==='100%'?'160%':'100%';this.style.cursor=this.style.width==='100%'?'zoom-in':'zoom-out'">
+                        </div>
+                    </article>
+                    <article><small>02 / 03</small>
+                        <h3>Dashboard</h3>
+                        <p>Browse and filter available rooms, shared flats, PGs, and buildings by location, max rent, and type.</p>
+                        <div style="overflow:auto;border:1px solid #ccc;border-radius:12px"><img
+                                src="images/roomiematch-dashboard.png" alt="RoomieMatch Rooms and PGs Dashboard"
+                                style="width:100%;display:block;cursor:zoom-in"
+                                onclick="this.style.width=this.style.width==='100%'?'160%':'100%';this.style.cursor=this.style.width==='100%'?'zoom-in':'zoom-out'">
+                        </div>
+                    </article>
+                    <article><small>03 / 03</small>
+                        <h3>Discover</h3>
+                        <p>Discover compatible flatmates ranked by compatibility score with filters for keyword, location, age, and budget.</p>
+                        <div style="overflow:auto;border:1px solid #ccc;border-radius:12px"><img
+                                src="images/roomiematch-discover.png" alt="RoomieMatch Discover Compatible Flatmates screen"
+                                style="width:100%;display:block;cursor:zoom-in"
+                                onclick="this.style.width=this.style.width==='100%'?'160%':'100%';this.style.cursor=this.style.width==='100%'?'zoom-in':'zoom-out'">
+                        </div>
+                    </article>
+            </section>
+        </div>
+        <div data-page="Contact" hidden>
+                            <section><small>Get in touch</small>
+                                <h2>Contact</h2>
+                                <div class="grid">
+                                    <article><small>Email</small>
+                                        <h3>rohanmchivate@gmail.com</h3>
+                                        <p>Reach out for coursework, project collaboration, or opportunities.</p>
+                                        <a class="btn" href="mailto:rohanmchivate@gmail.com">Send email →</a>
+                                    </article>
+                                    <article><small>GitHub</small>
+                                        <h3>RohanMChivate</h3>
+                                        <p>Explore my repositories, Web Technologies lab work, and code.</p>
+                                        <a class="btn" href="https://github.com/RohanMChivate" target="_blank"
+                                            rel="noopener">Open
+                                            GitHub →</a>
+                                    </article>
+                                    <article><small>LinkedIn</small>
+                                        <h3>Rohan Chivate</h3>
+                                        <p>Connect with me professionally and follow my engineering journey.</p>
+                                        <a class="btn" href="https://www.linkedin.com/in/rohan-chivate-9a6b0a386/"
+                                            target="_blank" rel="noopener">Open LinkedIn →</a>
+                                    </article>
+                                </div>
+                            </section>
+                        </div>
+    </main>
+    <footer>
+        <span>© 2026 Rohan Chivate · KLE Technological University</span>
+        <div class="actions" style="margin-top:0">
+            <a href="mailto:rohanmchivate@gmail.com">Email</a>
+            <a href="https://github.com/RohanMChivate" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/rohan-chivate-9a6b0a386/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+    </footer>
+    <dialog id="demo">
+        <div class="row" style="align-items:center">
+            <h3 id="demo-title" style="margin:0">Demo</h3>
+            <button class="close light" type="button" onclick="demo.close()" aria-label="Close">×</button>
+        </div>
+        <div id="demo-body"></div>
+    </dialog>
+    <script>
+        const pages = document.querySelectorAll("[data-page]");
+        const nav = document.querySelector("nav");
+        const drop = document.getElementById("drop");
+        const learn = document.getElementById("learn");
+        const menu = document.getElementById("menu");
+        const demo = document.getElementById("demo");
+        const demoTitle = document.getElementById("demo-title");
+        const demoBody = document.getElementById("demo-body");
+
+        function go(name) {
+            const target = [...pages].find(p => p.dataset.page === name) || pages[0];
+            pages.forEach(p => p.hidden = p !== target);
+            document.querySelectorAll("[data-go]").forEach(b => {
+                b.classList.toggle("active", b.dataset.go === target.dataset.page);
+            });
+            drop.hidden = true;
+            learn.setAttribute("aria-expanded", "false");
+            nav.classList.remove("show");
+            window.scrollTo(0, 0);
+        }
+
+        document.addEventListener("click", e => {
+            const btn = e.target.closest("[data-go]");
+            if (btn) {
+                go(btn.dataset.go);
+                return;
+            }
+            if (e.target === learn) {
+                const open = drop.hidden;
+                drop.hidden = !open;
+                learn.setAttribute("aria-expanded", String(open));
+                return;
+            }
+            if (!e.target.closest("#drop")) {
+                drop.hidden = true;
+                learn.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        menu.addEventListener("click", () => nav.classList.toggle("show"));
+
+        function openDemo(kind) {
+            if (kind === "movie") {
+                demoTitle.textContent = "Movie ticket booking";
+                demoBody.innerHTML = `
+                    <form id="mform">
+                        <label>Your name <input name="customer" placeholder="Rohan Chivate" required></label>
+                        <label>Movie <select name="movie"><option>Inception</option><option>Interstellar</option><option>The Dark Knight</option></select></label>
+                        <label>Seat type <select name="seat"><option>Standard</option><option>Recliner</option></select></label>
+                        <label>Tickets <input name="tickets" type="number" min="1" max="10" value="2" required></label>
+                        <label>Showtime <input name="slot" type="datetime-local" required></label>
+                        <button type="submit">Book tickets</button>
+                        <output id="mout" hidden></output>
+                    </form>`;
+                const mform = document.getElementById("mform");
+                const mout = document.getElementById("mout");
+                mform.onsubmit = ev => {
+                    ev.preventDefault();
+                    const d = mform.elements;
+                    mout.hidden = false;
+                    if (new Date(d.slot.value) <= new Date()) {
+                        mout.textContent = "Choose a future showtime.";
+                        return;
+                    }
+                    mout.textContent = `${d.customer.value} booked ${d.tickets.value} ${d.seat.value} ticket(s) for ${d.movie.value} at ${d.slot.value.replace("T", " ")}`;
+                };
+            } else if (kind === "bookstore") {
+                demoTitle.textContent = "Online Book Store (React Router + useState)";
+                const storeBooks = [
+                    { id: 1, title: "Clean Code", author: "Robert C. Martin", price: 499, available: true, desc: "A handbook of agile software craftsmanship." },
+                    { id: 2, title: "The Pragmatic Programmer", author: "David Thomas", price: 599, available: true, desc: "Practical tips for modern software engineering." },
+                    { id: 3, title: "The Hobbit", author: "J.R.R. Tolkien", price: 349, available: true, desc: "A classic fantasy adventure novel." }
+                ];
+                let cart = [];
+                let route = "home";
+                let selectedId = 1;
+                let note = "";
+
+                function renderStore() {
+                    const navBar = `
+                        <div class="actions" style="margin:14px 0">
+                            <button type="button" class="${route === 'home' ? '' : 'light'}" style="padding:8px 14px" onclick="window._bsGo('home')">Home</button>
+                            <button type="button" class="${route === 'books' || route === 'detail' ? '' : 'light'}" style="padding:8px 14px" onclick="window._bsGo('books')">Books</button>
+                            <button type="button" class="${route === 'cart' ? '' : 'light'}" style="padding:8px 14px" onclick="window._bsGo('cart')">Cart (${cart.length})</button>
+                        </div>`;
+                    let view = "";
+                    if (route === "home") {
+                        const avail = storeBooks.filter(b => b.available).length;
+                        view = `<p><strong>Home</strong> — ${avail} of ${storeBooks.length} books available to borrow or add to cart.</p>
+                            <button type="button" style="margin-top:12px" onclick="window._bsGo('books')">Browse Books →</button>`;
+                    } else if (route === "books") {
+                        view = storeBooks.map(b => `
+                            <div style="border:1px solid #d7d1ef;border-radius:10px;padding:12px;margin-bottom:10px;background:white">
+                                <strong>${b.title}</strong> <small style="color:var(--purple)">(${b.available ? "Available" : "Borrowed"})</small>
+                                <p style="margin:4px 0 8px">${b.author} · ₹${b.price}</p>
+                                <div class="actions" style="margin-top:0;gap:8px">
+                                    <button type="button" class="light" style="padding:7px 12px" onclick="window._bsDetail(${b.id})">Details</button>
+                                    <button type="button" style="padding:7px 12px" onclick="window._bsBorrow(${b.id})">${b.available ? "Borrow" : "Return"}</button>
+                                    <button type="button" style="padding:7px 12px" onclick="window._bsAdd(${b.id})">Add to Cart</button>
+                                </div>
+                            </div>`).join("");
+                    } else if (route === "detail") {
+                        const b = storeBooks.find(x => x.id === selectedId);
+                        view = `<div style="border:1px solid #d7d1ef;border-radius:10px;padding:14px;background:white">
+                            <strong>${b.title}</strong>
+                            <p style="margin:6px 0">Author: ${b.author} · ₹${b.price} · <strong>${b.available ? "Available" : "Borrowed"}</strong></p>
+                            <p style="margin:6px 0 12px">${b.desc}</p>
+                            <div class="actions" style="margin-top:0;gap:8px">
+                                <button type="button" style="padding:8px 14px" onclick="window._bsBorrow(${b.id})">${b.available ? "Borrow Book" : "Return Book"}</button>
+                                <button type="button" style="padding:8px 14px" onclick="window._bsAdd(${b.id})">Add to Cart</button>
+                                <button type="button" class="light" style="padding:8px 14px" onclick="window._bsGo('books')">← Back</button>
+                            </div></div>`;
+                    } else {
+                        const total = cart.reduce((s, x) => s + x.price, 0);
+                        view = cart.length === 0
+                            ? `<p>Your cart is empty.</p>`
+                            : cart.map((c, i) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e2dcf5">
+                                <span>${c.title} — ₹${c.price}</span>
+                                <button type="button" class="light" style="padding:5px 10px" onclick="window._bsRemove(${i})">Remove</button>
+                            </div>`).join("") + `<p style="margin-top:12px"><strong>Total: ₹${total}</strong></p>`;
+                    }
+                    demoBody.innerHTML = navBar + view + (note ? `<output style="margin-top:12px">${note}</output>` : "");
+                }
+
+                window._bsGo = r => { route = r; note = ""; renderStore(); };
+                window._bsDetail = id => { selectedId = id; route = "detail"; note = ""; renderStore(); };
+                window._bsBorrow = id => {
+                    const b = storeBooks.find(x => x.id === id);
+                    b.available = !b.available;
+                    note = b.available ? `Returned "${b.title}".` : `Borrowed "${b.title}".`;
+                    renderStore();
+                };
+                window._bsAdd = id => {
+                    const b = storeBooks.find(x => x.id === id);
+                    cart.push(b);
+                    note = `Added "${b.title}" to cart.`;
+                    renderStore();
+                };
+                window._bsRemove = idx => {
+                    const removed = cart.splice(idx, 1)[0];
+                    note = `Removed "${removed.title}" from cart.`;
+                    renderStore();
+                };
+                renderStore();
+            } else {
+                demoTitle.textContent = "Shopping cart management system";
+                const prices = { "Wireless Mouse": 599, "USB-C Hub": 1299, "Mechanical Keyboard": 2499 };
+                const cart = {};
+                demoBody.innerHTML = `
+                    <form id="cform">
+                        <label>Product <select name="item">
+                            <option value="Wireless Mouse">Wireless Mouse (₹599)</option>
+                            <option value="USB-C Hub">USB-C Hub (₹1299)</option>
+                            <option value="Mechanical Keyboard">Mechanical Keyboard (₹2499)</option>
+                        </select></label>
+                        <label>Quantity <input name="qty" type="number" min="1" max="10" value="1" required></label>
+                        <div class="actions" style="margin-top:4px">
+                            <button type="submit">Add to cart</button>
+                            <button type="button" class="light" id="rembtn">Remove item</button>
+                        </div>
+                        <output id="cout"></output>
+                    </form>`;
+                const cform = document.getElementById("cform");
+                const cout = document.getElementById("cout");
+                const renderCart = msg => {
+                    const entries = Object.entries(cart);
+                    const total = entries.reduce((s, [k, q]) => s + prices[k] * q, 0);
+                    const list = entries.length
+                        ? entries.map(([k, q]) => `${k} × ${q} = ₹${prices[k] * q}`).join("\n")
+                        : "Cart is empty.";
+                    cout.textContent = `${msg}\n\n${list}\n\nTotal: ₹${total}`;
+                };
+                renderCart("Ready.");
+                cform.onsubmit = ev => {
+                    ev.preventDefault();
+                    const item = cform.item.value, qty = Number(cform.qty.value);
+                    cart[item] = (cart[item] || 0) + qty;
+                    renderCart(`Added ${qty} × ${item}.`);
+                };
+                document.getElementById("rembtn").onclick = () => {
+                    const item = cform.item.value;
+                    if (!cart[item]) { renderCart(`${item} is not in the cart.`); return; }
+                    delete cart[item];
+                    renderCart(`Removed ${item}.`);
+                };
+            }
+            demo.showModal();
+        }
+
+        go("Home");
+    </script>
+</body>
+
+</html>
